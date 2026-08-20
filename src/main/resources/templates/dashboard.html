@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RemateStore - Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="number"] { padding: 8px; width: 250px; }
+        button { padding: 8px 15px; background-color: #e0e0e0; border: 1px solid #ccc; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .actions a { margin-right: 10px; color: blue; text-decoration: none; }
+    </style>
+</head>
+<body>
+
+    <h2>Productos</h2>
+
+    <!-- Formulario para Agregar / Editar -->
+    <form th:action="@{/productos/guardar}" th:object="${producto}" method="post">
+        <input type="hidden" th:field="*{id}" />
+        
+        <div style="display: flex; gap: 20px;">
+            <div class="form-group">
+                <label>Nombre</label>
+                <input type="text" th:field="*{nombre}" required />
+            </div>
+            <div class="form-group">
+                <label>Stock</label>
+                <input type="number" th:field="*{stock}" required />
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Precio</label>
+            <input type="number" step="0.01" th:field="*{precio}" required />
+        </div>
+
+        <button type="submit">Agregar / Guardar</button>
+    </form>
+
+    <!-- Tabla de Productos -->
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Stock</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${productos}">
+                <td th:text="${p.id}">1</td>
+                <td th:text="${p.nombre}">Ejemplo</td>
+                <td th:text="${p.precio}">0.00</td>
+                <td th:text="${p.stock}">0</td>
+                <td class="actions">
+                    <a th:href="@{/productos/editar/{id}(id=${p.id})}">Editar</a>
+                    <a th:href="@{/productos/eliminar/{id}(id=${p.id})}" onclick="return confirm('¿Seguro de eliminar?')">Eliminar</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+</body>
+</html>

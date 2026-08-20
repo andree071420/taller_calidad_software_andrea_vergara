@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>RemateStore - Tipos de Productos</title>
+    <style>
+        * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; margin: 0; padding: 0; }
+        body { background: #f8f9fa; color: #333; }
+        header { background: #0f172a; color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        header h2 { color: #38bdf8; font-size: 22px; }
+        nav a { color: white; text-decoration: none; margin-left: 15px; font-weight: 600; }
+        nav a:hover { color: #38bdf8; }
+        .container { max-width: 900px; margin: 30px auto; background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+        h3 { color: #1e293b; margin-bottom: 20px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
+        form { display: flex; gap: 15px; margin-bottom: 25px; flex-wrap: wrap; }
+        .form-group { flex: 1; min-width: 200px; }
+        label { display: block; margin-bottom: 5px; font-weight: 600; color: #475569; }
+        input { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 5px; }
+        button { background: #22c55e; color: white; border: none; padding: 10px 20px; border-radius: 5px; font-weight: bold; cursor: pointer; align-self: flex-end; }
+        button:hover { background: #16a34a; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0; }
+        th { background: #f1f5f9; color: #334155; }
+        .btn-edit { color: #0284c7; text-decoration: none; font-weight: bold; margin-right: 15px; }
+        .btn-delete { color: #ef4444; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h2>🛠️ Dashboard de Administrador</h2>
+        <nav>
+            <a th:href="@{/productos}">📦 Productos</a>
+            <a th:href="@{/categorias}" style="color: #38bdf8;">🏷️ Tipos de Productos</a>
+            <a th:href="@{/logout}" style="color: #ef4444;">Cerrar Sesión</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h3>🏷️ Gestión de Tipos de Productos (Categorías)</h3>
+
+        <!-- Formulario -->
+        <form th:action="@{/guardar-categoria}" th:object="${categoria}" method="post">
+            <input type="hidden" th:field="*{id}" />
+
+            <div class="form-group">
+                <label>Nombre del Tipo</label>
+                <input type="text" th:field="*{nombre}" placeholder="Ej. Herramientas, Electrónica" required />
+            </div>
+
+            <div class="form-group">
+                <label>Descripción</label>
+                <input type="text" th:field="*{descripcion}" placeholder="Ej. Artículos para el hogar" required />
+            </div>
+
+            <button type="submit">Guardar Tipo</button>
+        </form>
+
+        <!-- Tabla -->
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Tipo / Categoría</th>
+                    <th>Descripción</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="c : ${categorias}">
+                    <td th:text="${c.id}">1</td>
+                    <td th:text="${c.nombre}">Herramientas</td>
+                    <td th:text="${c.descripcion}">Lote de herramientas manuales</td>
+                    <td>
+                        <a class="btn-edit" th:href="@{/editar-categoria/{id}(id=${c.id})}">Editar</a>
+                        <a class="btn-delete" th:href="@{/eliminar-categoria/{id}(id=${c.id})}" onclick="return confirm('¿Eliminar este tipo de producto?')">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
