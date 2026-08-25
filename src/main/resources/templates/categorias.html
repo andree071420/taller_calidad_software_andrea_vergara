@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>RemateStore - Tipos de Productos</title>
@@ -44,13 +44,13 @@
             <input type="hidden" th:field="*{id}" />
 
             <div class="form-group">
-                <label>Nombre del Tipo</label>
-                <input type="text" th:field="*{nombre}" placeholder="Ej. Herramientas, Electrónica" required />
+                <label for="nombre">Nombre del Tipo</label>
+                <input type="text" id="nombre" th:field="*{nombre}" placeholder="Ej. Herramientas, Electrónica" required />
             </div>
 
             <div class="form-group">
-                <label>Descripción</label>
-                <input type="text" th:field="*{descripcion}" placeholder="Ej. Artículos para el hogar" required />
+                <label for="descripcion">Descripción</label>
+                <input type="text" id="descripcion" th:field="*{descripcion}" placeholder="Ej. Artículos para el hogar" required />
             </div>
 
             <button type="submit">Guardar Tipo</button>
