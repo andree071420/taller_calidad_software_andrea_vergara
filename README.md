@@ -5,8 +5,6 @@ RemateStore es una aplicación web desarrollada con Java y Spring Boot que permi
 
 ## 🛠️ Tecnologías Utilizadas
 Lenguaje: Java 17
-Framework Backend: Spring Boot 3
+Framework Backend: Spring Boot 
 Base de Datos: MySQL
-Persistencia: Spring Data JPA / Hibernate
-Motor de Plantillas:Thymeleaf
 Frontend: HTML5, CSS3, Bootstrap 5
